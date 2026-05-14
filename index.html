@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Untukmu — Plataforma de Diseño para Emprendedores</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    /* ─── RESET & BASE ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0f;
+      --bg2: #111118;
+      --bg3: #16161f;
+      --accent: #7c6cfc;
+      --accent2: #4ecca3;
+      --accent3: #fc6c8f;
+      --text: #e8e8f0;
+      --text-muted: #7a7a9a;
+      --border: rgba(255,255,255,0.08);
+      --card: rgba(255,255,255,0.04);
+      --radius: 16px;
+      --font-title: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ─── NAV ─── */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(10,10,15,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-family: var(--font-title); font-weight: 800; font-size: 1.4rem; letter-spacing: -0.02em; }
+    .logo-dot { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { font-size: 0.875rem; color: var(--text-muted); transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ─── SECTIONS ─── */
+    .section-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .section-tag { display: inline-block; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); background: rgba(124,108,252,0.12); border: 1px solid rgba(124,108,252,0.25); padding: 0.3rem 0.8rem; border-radius: 100px; margin-bottom: 1rem; }
+    .section-title { font-family: var(--font-title); font-weight: 800; font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 1rem; }
+    .section-desc { color: var(--text-muted); max-width: 580px; margin-bottom: 2.5rem; }
+
+    /* ─── HERO ─── */
+    .hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 2rem 4rem; position: relative; overflow: hidden; max-width: 1200px; margin: 0 auto; gap: 4rem; }
+    .hero-bg-grid { position: fixed; inset: 0; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 60px 60px; opacity: 0.5; pointer-events: none; z-index: 0; }
+    .hero-content { flex: 1; position: relative; z-index: 1; }
+    .hero-badge { display: inline-block; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); background: var(--card); border: 1px solid var(--border); padding: 0.4rem 1rem; border-radius: 100px; margin-bottom: 1.5rem; }
+    .hero-title { font-family: var(--font-title); font-weight: 800; font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1.08; letter-spacing: -0.04em; margin-bottom: 1.5rem; }
+    .hero-title em { font-style: normal; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-sub { color: var(--text-muted); font-size: 1.1rem; max-width: 480px; margin-bottom: 2.5rem; line-height: 1.7; }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary { background: var(--accent); color: #fff; padding: 0.85rem 1.8rem; border-radius: 12px; font-weight: 500; font-size: 0.95rem; transition: opacity .2s, transform .2s; display: inline-block; }
+    .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+    .btn-ghost { border: 1px solid var(--border); color: var(--text-muted); padding: 0.85rem 1.8rem; border-radius: 12px; font-size: 0.95rem; transition: border-color .2s, color .2s; display: inline-block; }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-visual { flex: 0 0 340px; display: flex; flex-direction: column; gap: 1rem; position: relative; z-index: 1; }
+    .hero-card { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem 1.4rem; display: flex; align-items: center; gap: 1rem; animation: floatCard 4s ease-in-out infinite; }
+    .card-1 { animation-delay: 0s; }
+    .card-2 { animation-delay: 1.3s; }
+    .card-3 { animation-delay: 2.6s; flex-direction: column; align-items: flex-start; }
+    @keyframes floatCard { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+    .hc-icon { font-size: 1.8rem; }
+    .hc-name { font-weight: 600; font-size: 0.9rem; }
+    .hc-role { font-size: 0.78rem; color: var(--text-muted); }
+    .hc-stars { margin-left: auto; color: #f59e0b; font-size: 0.8rem; }
+    .hc-badge { margin-left: auto; background: rgba(78,204,163,0.15); color: var(--accent2); font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 100px; border: 1px solid rgba(78,204,163,0.3); }
+    .hc-amount { font-family: var(--font-title); font-size: 1.6rem; font-weight: 800; color: var(--accent2); }
+    .hc-label { font-size: 0.8rem; color: var(--text-muted); }
+    .hc-safe { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+    /* ─── FICHA ─── */
+    .ficha { padding: 6rem 0; background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .ficha-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+    .ficha-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.8rem; transition: border-color .25s, transform .25s; }
+    .ficha-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .ficha-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .ficha-card h3 { font-family: var(--font-title); font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .ficha-card p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* ─── TGS ─── */
+    .tgs { padding: 6rem 0; }
+    .tgs-diagram { display: flex; align-items: center; gap: 1rem; overflow-x: auto; padding: 2rem 0; margin-bottom: 3rem; }
+    .tgs-block { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; min-width: 180px; flex: 1; }
+    .tgs-sys { border-color: var(--accent); background: rgba(124,108,252,0.06); flex: 2; }
+    .tgs-block-title { font-family: var(--font-title); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 1rem; }
+    .tgs-block li { font-size: 0.82rem; padding: 0.3rem 0; color: var(--text-muted); }
+    .tgs-arrow-col { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 0.5rem; min-width: 120px; }
+    .tgs-arrow-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); }
+    .tgs-arrow { font-size: 1.5rem; color: var(--border); }
+    .tgs-arrow-items { display: flex; flex-direction: column; gap: 0.3rem; }
+    .tgs-arrow-items span { font-size: 0.75rem; color: var(--text-muted); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 0.2rem 0.5rem; white-space: nowrap; }
+    .subsys-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .subsys-item { font-size: 0.78rem; color: var(--text-muted); background: rgba(124,108,252,0.08); border: 1px solid rgba(124,108,252,0.2); border-radius: 8px; padding: 0.5rem 0.6rem; }
+    .tgs-retro { grid-column: 1/-1; display: flex; align-items: center; gap: 1rem; color: var(--accent2); font-size: 0.82rem; margin-top: 0.5rem; }
+    .tgs-retro-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--accent2), transparent); }
+
+    /* Bucles */
+    .bucles-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem; }
+    .bucle-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 1.8rem; }
+    .bucle-r { border-color: rgba(78,204,163,0.3); background: rgba(78,204,163,0.04); }
+    .bucle-b { border-color: rgba(252,108,143,0.3); background: rgba(252,108,143,0.04); }
+    .bucle-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 0.5rem; }
+    .bucle-card h3 { font-family: var(--font-title); font-size: 1.1rem; margin-bottom: 1rem; }
+    .bucle-flow { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 1rem; }
+    .bucle-flow span { font-size: 0.78rem; background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 0.25rem 0.6rem; }
+    .bf-arrow { background: none !important; border: none !important; color: var(--text-muted); font-size: 1rem; }
+    .bucle-card p { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* ─── PAGOS ─── */
+    .pagos-section { padding: 6rem 0; background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .pagos-why { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; margin-top: 2rem; }
+    .why-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.6rem; }
+    .why-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+    .why-card h4 { font-family: var(--font-title); font-size: 0.95rem; margin-bottom: 0.6rem; }
+    .why-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* Flow visual */
+    .flow-visual { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; }
+    .flow-title { font-family: var(--font-title); font-size: 1rem; margin-bottom: 1.5rem; }
+    .flow-steps { display: flex; align-items: flex-start; gap: 0; overflow-x: auto; padding-bottom: 0.5rem; }
+    .flow-step { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 100px; gap: 0.4rem; flex-shrink: 0; }
+    .step-circle { width: 44px; height: 44px; border-radius: 50%; background: var(--bg3); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; }
+    .step-start .step-circle { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .step-end .step-circle { background: var(--accent2); border-color: var(--accent2); color: #000; }
+    .step-hold .step-circle { background: rgba(245,158,11,0.15); border-color: #f59e0b; }
+    .step-release .step-circle { background: rgba(78,204,163,0.15); border-color: var(--accent2); }
+    .step-decision .step-circle { background: rgba(252,108,143,0.15); border-color: var(--accent3); border-radius: 4px; transform: rotate(45deg); font-size: 0.7rem; }
+    .step-decision .step-circle span { transform: rotate(-45deg); display: block; }
+    .step-label { font-size: 0.72rem; font-weight: 600; color: var(--text); line-height: 1.3; }
+    .step-sub { font-size: 0.65rem; color: var(--text-muted); line-height: 1.3; }
+    .step-branches { display: flex; flex-direction: column; gap: 0.2rem; }
+    .branch-no { font-size: 0.65rem; color: var(--accent3); }
+    .branch-yes { font-size: 0.65rem; color: var(--accent2); }
+    .flow-connector { width: 40px; height: 2px; background: var(--border); flex-shrink: 0; margin-top: 22px; }
+
+    /* ─── SIMULADOR ─── */
+    .simulador-section { padding: 6rem 0; }
+    .sim-layout { display: grid; grid-template-columns: 1fr 340px; gap: 2rem; }
+    .sim-panel { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .sim-header { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--border); background: var(--card); }
+    .sim-title { font-family: var(--font-title); font-weight: 700; font-size: 0.95rem; }
+    .sim-badge { font-size: 0.72rem; padding: 0.25rem 0.7rem; border-radius: 100px; background: rgba(124,108,252,0.15); color: var(--accent); border: 1px solid rgba(124,108,252,0.3); transition: all .3s; }
+    .sim-project { display: flex; align-items: center; gap: 1rem; padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--border); }
+    .sim-project-img { font-size: 2.2rem; }
+    .sim-project-name { font-weight: 600; font-size: 0.9rem; }
+    .sim-project-designer { font-size: 0.78rem; color: var(--text-muted); }
+    .sim-project-price { margin-left: auto; font-family: var(--font-title); font-size: 1.2rem; font-weight: 800; color: var(--accent2); }
+    .sim-steps { padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+    .sim-step { border: 1px solid var(--border); border-radius: 12px; padding: 1.4rem; transition: border-color .3s, opacity .3s; }
+    .sim-step.active { border-color: var(--accent); }
+    .sim-step.locked { opacity: 0.45; pointer-events: none; }
+    .sim-step.done { border-color: var(--accent2); opacity: 0.7; }
+    .sim-step-header { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.8rem; }
+    .sim-step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; flex-shrink: 0; }
+    .sim-step.done .sim-step-num { background: var(--accent2); }
+    .sim-step-title { font-weight: 600; font-size: 0.92rem; }
+    .sim-step-desc { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1rem; }
+    .sim-check-row { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+    .sim-check { display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; cursor: pointer; }
+    .sim-check input { accent-color: var(--accent); width: 16px; height: 16px; }
+    .sim-btn { display: inline-block; background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 0.75rem 1.4rem; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: opacity .2s, transform .2s; width: 100%; margin-top: 0.5rem; font-family: var(--font-body); }
+    .sim-btn:hover:not(:disabled) { opacity: 0.85; transform: translateY(-1px); }
+    .sim-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .sim-btn-success { background: var(--accent2); color: #000; }
+    .sim-btn-warning { background: transparent; color: var(--accent3); border: 1px solid var(--accent3); margin-top: 0.5rem; }
+    .metodos-grid { display: flex; gap: 0.7rem; margin-bottom: 1rem; }
+    .metodo-card { flex: 1; background: var(--card); border: 2px solid var(--border); border-radius: 10px; padding: 0.7rem; text-align: center; font-size: 0.82rem; cursor: pointer; transition: border-color .2s; }
+    .metodo-card.selected { border-color: var(--accent); background: rgba(124,108,252,0.1); }
+    .sim-input { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.7rem 1rem; color: var(--text); font-size: 0.85rem; font-family: var(--font-body); margin-bottom: 0.5rem; outline: none; transition: border-color .2s; }
+    .sim-input:focus { border-color: var(--accent); }
+    .progreso-bar-wrap { margin-bottom: 1rem; }
+    .progreso-label { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+    .progreso-bar { height: 6px; background: var(--border); border-radius: 100px; overflow: hidden; }
+    .progreso-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 100px; transition: width 0.1s linear; }
+    .entrega-preview { display: flex; align-items: center; gap: 1rem; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; margin-bottom: 1rem; }
+    .entrega-img { font-size: 2rem; }
+    .entrega-nombre { font-size: 0.85rem; font-weight: 600; }
+    .entrega-size { font-size: 0.75rem; color: var(--text-muted); }
+    .revision-btns { display: flex; flex-direction: column; gap: 0.5rem; }
+    .resultado { background: var(--card); border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; text-align: center; }
+    .resultado-icon { font-size: 3rem; margin-bottom: 0.8rem; }
+    .resultado-title { font-family: var(--font-title); font-size: 1.2rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .resultado-desc { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* Log panel */
+    .sim-log-panel { background: #0d0d14; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+    .log-header { padding: 1rem 1.2rem; border-bottom: 1px solid var(--border); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-family: 'Courier New', monospace; }
+    .log-body { flex: 1; padding: 1rem; overflow-y: auto; max-height: 580px; display: flex; flex-direction: column; gap: 0.4rem; font-family: 'Courier New', monospace; font-size: 0.75rem; }
+    .log-entry { padding: 0.3rem 0.5rem; border-radius: 4px; line-height: 1.5; }
+    .log-info { color: #7a7a9a; }
+    .log-success { color: var(--accent2); }
+    .log-warning { color: #f59e0b; }
+    .log-error { color: var(--accent3); }
+    .log-pending { color: var(--accent); }
+
+    /* ─── INDICADORES ─── */
+    .indicadores { padding: 6rem 0; background: var(--bg2); border-top: 1px solid var(--border); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+    .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; }
+    .kpi-value { font-family: var(--font-title); font-size: 3rem; font-weight: 800; line-height: 1; margin-bottom: 0.5rem; color: var(--accent); }
+    .kpi-value span { font-size: 1rem; color: var(--text-muted); margin-left: 0.3rem; }
+    .kpi-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.3rem; }
+    .kpi-desc { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem; }
+    .kpi-bar { height: 4px; background: var(--border); border-radius: 100px; overflow: hidden; }
+    .kpi-fill { height: 100%; background: var(--accent); border-radius: 100px; }
+    .kpi-fill-b { background: var(--accent2); }
+    .kpi-fill-c { background: var(--accent3); }
+
+    /* ─── FOOTER ─── */
+    .footer { padding: 2.5rem 0; border-top: 1px solid var(--border); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer p { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .hero { flex-direction: column; padding-top: 7rem; }
+      .hero-visual { flex: none; width: 100%; }
+      .tgs-diagram { flex-direction: column; }
+      .bucles-grid { grid-template-columns: 1fr; }
+      .sim-layout { grid-template-columns: 1fr; }
+      .sim-log-panel { max-height: 300px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════ NAV ═══════════════ -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <span class="logo">untukmu<span class="logo-dot">.</span></span>
+      <ul class="nav-links">
+        <li><a href="#plataforma">Plataforma</a></li>
+        <li><a href="#sistema">Sistema</a></li>
+        <li><a href="#pagos">Módulo de pagos</a></li>
+        <li><a href="#simulador">Simulador</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Plataforma · Medellín · 2025</div>
+      <h1 class="hero-title">
+        Conectamos<br/>
+        <em>emprendedores</em><br/>
+        con diseñadores.
+      </h1>
+      <p class="hero-sub">
+        Untukmu es una plataforma digital donde los emprendedores encuentran diseñadores
+        independientes para crear su presencia en internet — de forma rápida y confiable.
+      </p>
+      <div class="hero-ctas">
+        <a href="#simulador" class="btn-primary">Ver simulador de pagos</a>
+        <a href="#sistema" class="btn-ghost">Explorar el sistema</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card card-1">
+        <div class="hc-icon">🎨</div>
+        <div>
+          <div class="hc-name">Laura Diseñadora</div>
+          <div class="hc-role">Diseño web · Logos</div>
+        </div>
+        <div class="hc-stars">★★★★★</div>
+      </div>
+      <div class="hero-card card-2">
+        <div class="hc-icon">🛍️</div>
+        <div>
+          <div class="hc-name">Tienda Mi Sazón</div>
+          <div class="hc-role">Emprendedor · Comidas</div>
+        </div>
+        <div class="hc-badge">Proyecto activo</div>
+      </div>
+      <div class="hero-card card-3">
+        <div class="hc-amount">$180.000</div>
+        <div class="hc-label">Fondos retenidos</div>
+        <div class="hc-safe">🔒 En custodia segura</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FICHA ═══════════════ -->
+  <section class="ficha" id="plataforma">
+    <div class="section-inner">
+      <div class="section-tag">¿Qué es Untukmu?</div>
+      <h2 class="section-title">Una empresa de servicios tecnológicos</h2>
+      <div class="ficha-grid">
+        <div class="ficha-card">
+          <div class="ficha-icon">🎯</div>
+          <h3>Misión</h3>
+          <p>Brindar una plataforma donde los emprendedores encuentren fácilmente diseñadores y publicistas para mejorar sus negocios de forma rápida y confiable.</p>
+        </div>
+        <div class="ficha-card">
+          <div class="ficha-icon">🚀</div>
+          <h3>Visión</h3>
+          <p>Ser la plataforma de referencia en Medellín que ayuda a los emprendedores a crecer en el mundo digital.</p>
+        </div>
+        <div class="ficha-card">
+          <div class="ficha-icon">⚡</div>
+          <h3>Valores</h3>
+          <p>Innovación · Responsabilidad · Calidad · Transparencia</p>
+        </div>
+        <div class="ficha-card">
+          <div class="ficha-icon">🏢</div>
+          <h3>Tipo de organización</h3>
+          <p>Empresa tecnológica de servicios · Sector privado · Con ánimo de lucro</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SISTEMA TGS ═══════════════ -->
+  <section class="tgs" id="sistema">
+    <div class="section-inner">
+      <div class="section-tag">Teoría General de Sistemas</div>
+      <h2 class="section-title">Untukmu como sistema abierto</h2>
+      <p class="section-desc">La plataforma recibe insumos del entorno, los transforma internamente y devuelve resultados que vuelven como retroalimentación.</p>
+
+      <div class="tgs-diagram">
+        <div class="tgs-block tgs-env">
+          <div class="tgs-block-title">Entorno</div>
+          <ul>
+            <li>🧑‍💼 Emprendedores</li>
+            <li>🎨 Diseñadores</li>
+            <li>⚔️ Competencia</li>
+            <li>📱 Redes sociales</li>
+            <li>☁️ Proveedores tech</li>
+            <li>⚖️ Marco legal CO</li>
+          </ul>
+        </div>
+        <div class="tgs-arrow-col">
+          <div class="tgs-arrow-label">Entradas</div>
+          <div class="tgs-arrow">→</div>
+          <div class="tgs-arrow-items">
+            <span>Solicitudes de servicio</span>
+            <span>Datos de usuarios</span>
+            <span>Portafolios</span>
+          </div>
+        </div>
+        <div class="tgs-block tgs-sys">
+          <div class="tgs-block-title">Sistema Untukmu</div>
+          <div class="subsys-grid">
+            <div class="subsys-item">🔐 Gestión de usuarios</div>
+            <div class="subsys-item">🔍 Motor de búsqueda</div>
+            <div class="subsys-item">📋 Sistema de solicitudes</div>
+            <div class="subsys-item">💳 Módulo de pagos</div>
+            <div class="subsys-item">⭐ Calificaciones</div>
+            <div class="subsys-item">🛡️ Panel admin</div>
+          </div>
+        </div>
+        <div class="tgs-arrow-col">
+          <div class="tgs-arrow-label">Salidas</div>
+          <div class="tgs-arrow">→</div>
+          <div class="tgs-arrow-items">
+            <span>Servicios completados</span>
+            <span>Conexiones logradas</span>
+            <span>Piezas de diseño</span>
+          </div>
+        </div>
+        <div class="tgs-block tgs-out">
+          <div class="tgs-block-title">Resultados</div>
+          <ul>
+            <li>🌐 Páginas web</li>
+            <li>🖼️ Logos y piezas</li>
+            <li>🤝 Conexiones</li>
+            <li>💰 Ingresos</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tgs-retro">
+        <div class="tgs-retro-line"></div>
+        <span>↺ Retroalimentación — Las reseñas y calificaciones mejoran el sistema</span>
+        <div class="tgs-retro-line"></div>
+      </div>
+
+      <div class="bucles-grid" style="margin-top:2.5rem">
+        <div class="bucle-card bucle-r">
+          <div class="bucle-label">Bucle R — Reforzador</div>
+          <h3>Crecimiento por reputación</h3>
+          <div class="bucle-flow">
+            <span>Buen trabajo</span><span class="bf-arrow">→</span>
+            <span>Buena reseña</span><span class="bf-arrow">→</span>
+            <span>Mayor visibilidad</span><span class="bf-arrow">→</span>
+            <span>Más solicitudes</span><span class="bf-arrow">↻</span>
+          </div>
+          <p>Un ciclo que se amplifica: quien trabaja bien, crece más.</p>
+        </div>
+        <div class="bucle-card bucle-b">
+          <div class="bucle-label">Bucle B — Balanceador</div>
+          <h3>Corrección ante insatisfacción</h3>
+          <div class="bucle-flow">
+            <span>Insatisfacción</span><span class="bf-arrow">→</span>
+            <span>Ajustes</span><span class="bf-arrow">→</span>
+            <span>Corrección</span><span class="bf-arrow">→</span>
+            <span>Equilibrio</span><span class="bf-arrow">✓</span>
+          </div>
+          <p>El sistema corrige los errores antes de que afecten la plataforma.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ MÓDULO DE PAGOS ═══════════════ -->
+  <section class="pagos-section" id="pagos">
+    <div class="section-inner">
+      <div class="section-tag">Subsistema clave</div>
+      <h2 class="section-title">Módulo de pagos</h2>
+      <p class="section-desc">El subsistema más crítico de Untukmu. Gestiona el cobro, la retención y la liberación del dinero, garantizando seguridad para ambas partes.</p>
+
+      <div class="pagos-why">
+        <div class="why-card">
+          <div class="why-icon">🔒</div>
+          <h4>Fondos retenidos</h4>
+          <p>El dinero se guarda en custodia mientras el diseñador trabaja. Nadie recibe nada hasta que el cliente apruebe.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">⚡</div>
+          <h4>Liberación automática</h4>
+          <p>Cuando el cliente valida el trabajo, los fondos se liberan al diseñador de forma automática e inmediata.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🛡️</div>
+          <h4>Sin riesgo para el cliente</h4>
+          <p>Si el trabajo no cumple, el cliente puede pedir ajustes o escalar al panel de administración.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">📊</div>
+          <h4>¿Qué pasa si falla?</h4>
+          <p>La plataforma pierde toda credibilidad económica. Es el subsistema con mayor impacto si deja de funcionar.</p>
+        </div>
+      </div>
+
+      <div class="flow-visual">
+        <h3 class="flow-title">Flujo completo del módulo de pagos</h3>
+        <div class="flow-steps">
+          <div class="flow-step step-start">
+            <div class="step-circle">▶</div>
+            <div class="step-label">Inicio</div>
+          </div>
+          <div class="flow-connector"></div>
+          <div class="flow-step">
+            <div class="step-circle">1</div>
+            <div class="step-label">Cliente acepta propuesta</div>
+            <div class="step-sub">Confirma precio y términos</div>
+          </div>
+          <div class="flow-connector"></div>
+          <div class="flow-step">
+            <div class="step-circle">2</div>
+            <div class="step-label">Sistema genera el cobro</div>
+            <div class="step-sub">Crea la orden de pago</div>
+          </div>
+          <div class="flow-connector"></div>
+          <div class="flow-step">
+            <div class="step-circle">3</div>
+            <div class="step-label">Cliente elige método</div>
+            <div class="step-sub">Tarjeta, PSE u otro</div>
+          </div>
+          <div class="flow-connector"></div>
+          <div class="flow-step step-decision">
+            <div class="step-circle">?</div>
+            <div class="step-label">¿Pago aprobado?</div>
+            <div class="step-branches">
+              <span class="branch-no">No → Reintentar</span>
+              <span class="branch-yes">Sí →</span>
+            </div>
+          </div>
+          <div class="flow-connector"></div>
+          <div class="flow-step step-hold">
+            <div class="step-circle">🔒</div>
+            <div class="step-label">Fondos retenidos</div>
+            <div class="step-sub">En custodia mientras trabajan</div>
+          </div>
+          <div class="flow-connector"></div>
+          <div class="flow-step">
+            <div class="step-circle">5</div>
+            <div class="step-label">Diseñador trabaja</div>
+            <div class="step-sub">Desarrolla y entrega</div>
+          </div>
+          <div class="flow-connector"></div>
+          <div class="flow-step">
+            <div class="step-circle">6</div>
+            <div class="step-label">Cliente revisa</div>
+            <div class="step-sub">Aprueba o pide ajustes</div>
+          </div>
+          <div class="flow-connector"></div>
+          <div class="flow-step step-decision">
+            <div class="step-circle">?</div>
+            <div class="step-label">¿Satisfecho?</div>
+            <div class="step-branches">
+              <span class="branch-no">No → Ajustes</span>
+              <span class="branch-yes">Sí →</span>
+            </div>
+          </div>
+          <div class="flow-connector"></div>
+          <div class="flow-step step-release">
+            <div class="step-circle">💸</div>
+            <div class="step-label">Fondos liberados</div>
+            <div class="step-sub">Al diseñador automáticamente</div>
+          </div>
+          <div class="flow-connector"></div>
+          <div class="flow-step">
+            <div class="step-circle">8</div>
+            <div class="step-label">Comprobante generado</div>
+            <div class="step-sub">Ambas partes reciben confirmación</div>
+          </div>
+          <div class="flow-connector"></div>
+          <div class="flow-step step-end">
+            <div class="step-circle">■</div>
+            <div class="step-label">Fin</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SIMULADOR ═══════════════ -->
+  <section class="simulador-section" id="simulador">
+    <div class="section-inner">
+      <div class="section-tag">Interactivo</div>
+      <h2 class="section-title">Simulador del módulo de pagos</h2>
+      <p class="section-desc">Experimenta el flujo real de pagos de Untukmu. Cada paso se comunica con el servidor igual que lo haría en producción.</p>
+
+      <div class="sim-layout">
+        <div class="sim-panel">
+          <div class="sim-header">
+            <span class="sim-title">Solicitud de servicio</span>
+            <span class="sim-badge" id="sim-estado">Esperando</span>
+          </div>
+          <div class="sim-project">
+            <div class="sim-project-img">🎨</div>
+            <div>
+              <div class="sim-project-name">Diseño de logo + redes sociales</div>
+              <div class="sim-project-designer">Laura García · ⭐ 4.9</div>
+            </div>
+            <div class="sim-project-price">$180.000</div>
+          </div>
+
+          <div class="sim-steps" id="sim-steps">
+
+            <!-- Step 1 -->
+            <div class="sim-step active" id="step-1">
+              <div class="sim-step-header">
+                <span class="sim-step-num">1</span>
+                <span class="sim-step-title">Aceptar propuesta</span>
+              </div>
+              <p class="sim-step-desc">Confirma que estás de acuerdo con el precio y los términos del servicio.</p>
+              <div class="sim-check-row">
+                <label class="sim-check"><input type="checkbox" id="chk-terminos"/> Acepto los términos del servicio</label>
+                <label class="sim-check"><input type="checkbox" id="chk-precio"/> Confirmo el precio de $180.000</label>
+              </div>
+              <button class="sim-btn" id="btn-step1" onclick="paso1()">Confirmar y continuar →</button>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="sim-step locked" id="step-2">
+              <div class="sim-step-header">
+                <span class="sim-step-num">2</span>
+                <span class="sim-step-title">Elegir método de pago</span>
+              </div>
+              <p class="sim-step-desc">Selecciona cómo quieres pagar. El sistema generará la orden automáticamente.</p>
+              <div class="metodos-grid">
+                <div class="metodo-card" onclick="selectMetodo(this,'tarjeta')">💳 Tarjeta</div>
+                <div class="metodo-card" onclick="selectMetodo(this,'pse')">🏦 PSE</div>
+                <div class="metodo-card" onclick="selectMetodo(this,'nequi')">📱 Nequi</div>
+              </div>
+              <div id="tarjeta-fields" style="display:none">
+                <input class="sim-input" id="num-tarjeta" placeholder="Número de tarjeta (empieza en 0 para simular fallo)" maxlength="16"/>
+              </div>
+              <button class="sim-btn" id="btn-step2" onclick="paso2()">Procesar pago →</button>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="sim-step locked" id="step-3">
+              <div class="sim-step-header">
+                <span class="sim-step-num">3</span>
+                <span class="sim-step-title">Trabajo en progreso</span>
+              </div>
+              <p class="sim-step-desc">Los fondos están retenidos. El diseñador está trabajando en tu solicitud.</p>
+              <div class="progreso-bar-wrap">
+                <div class="progreso-label">Diseñando tu logo...</div>
+                <div class="progreso-bar"><div class="progreso-fill" id="progreso-fill"></div></div>
+              </div>
+              <button class="sim-btn" id="btn-step3" onclick="paso3()" disabled>Esperando entrega...</button>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="sim-step locked" id="step-4">
+              <div class="sim-step-header">
+                <span class="sim-step-num">4</span>
+                <span class="sim-step-title">Revisar el trabajo</span>
+              </div>
+              <p class="sim-step-desc">El diseñador entregó el trabajo. ¿Quedaste satisfecho?</p>
+              <div class="entrega-preview">
+                <div class="entrega-img">🖼️</div>
+                <div class="entrega-info">
+                  <div class="entrega-nombre">logo_final_v1.png</div>
+                  <div class="entrega-size">Entregado por Laura García</div>
+                </div>
+              </div>
+              <div class="revision-btns">
+                <button class="sim-btn sim-btn-success" onclick="paso4(true)">✓ Aprobar y liberar pago</button>
+                <button class="sim-btn sim-btn-warning" onclick="paso4(false)">↺ Pedir ajustes</button>
+              </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="sim-step locked" id="step-5">
+              <div class="sim-step-header">
+                <span class="sim-step-num">5</span>
+                <span class="sim-step-title">Resultado</span>
+              </div>
+              <div class="resultado" id="resultado-content"></div>
+              <button class="sim-btn" onclick="resetSim()">↺ Volver a intentar</button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Log panel -->
+        <div class="sim-log-panel">
+          <div class="log-header">Sistema de logs</div>
+          <div class="log-body" id="log-body">
+            <div class="log-entry log-info">⚡ Sistema listo. Esperando acción del usuario...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ INDICADORES ═══════════════ -->
+  <section class="indicadores" id="indicadores">
+    <div class="section-inner">
+      <div class="section-tag">Métricas del sistema</div>
+      <h2 class="section-title">Indicadores de salud</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value">94<span>%</span></div>
+          <div class="kpi-name">Tasa de satisfacción (TSC)</div>
+          <div class="kpi-desc">Proyectos cerrados sin disputas</div>
+          <div class="kpi-bar"><div class="kpi-fill" style="width:94%"></div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value" style="color:var(--accent2)">4.2<span>días</span></div>
+          <div class="kpi-name">Tiempo cierre (TCP)</div>
+          <div class="kpi-desc">Promedio desde aceptación hasta validación</div>
+          <div class="kpi-bar"><div class="kpi-fill kpi-fill-b" style="width:70%"></div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value" style="color:var(--accent3)">78<span>%</span></div>
+          <div class="kpi-name">Retención (IRA)</div>
+          <div class="kpi-desc">Usuarios que vuelven en 90 días</div>
+          <div class="kpi-bar"><div class="kpi-fill kpi-fill-c" style="width:78%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="logo">untukmu<span class="logo-dot">.</span></span>
+      <p>Proyecto académico · Mateo Sánchez Torres · TdeA — Institución Universitaria · 2025</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ─── ESTADO DEL SIMULADOR ─── */
+    let metodoSeleccionado = null;
+    let ordenId = null;
+    let progresoInterval = null;
+
+    /* ─── UTILIDADES ─── */
+    function log(msg, tipo = 'info') {
+      const body = document.getElementById('log-body');
+      const ts = new Date().toLocaleTimeString('es-CO', { hour12: false });
+      const div = document.createElement('div');
+      div.className = 'log-entry log-' + tipo;
+      div.textContent = '[' + ts + '] ' + msg;
+      body.appendChild(div);
+      body.scrollTop = body.scrollHeight;
+    }
+
+    function setBadge(text, color) {
+      const badge = document.getElementById('sim-estado');
+      badge.textContent = text;
+      badge.style.background = color ? 'rgba(' + color + ',0.15)' : '';
+      badge.style.color = color ? 'rgb(' + color + ')' : '';
+      badge.style.borderColor = color ? 'rgba(' + color + ',0.35)' : '';
+    }
+
+    function activarStep(num) {
+      document.querySelectorAll('.sim-step').forEach(function(s) {
+        s.classList.remove('active');
+        if (!s.classList.contains('done')) s.classList.add('locked');
+      });
+      const el = document.getElementById('step-' + num);
+      if (el) {
+        el.classList.remove('locked');
+        el.classList.add('active');
+        el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function marcarDone(num) {
+      const el = document.getElementById('step-' + num);
+      if (el) {
+        el.classList.remove('active', 'locked');
+        el.classList.add('done');
+      }
+    }
+
+    function selectMetodo(el, metodo) {
+      document.querySelectorAll('.metodo-card').forEach(function(c) { c.classList.remove('selected'); });
+      el.classList.add('selected');
+      metodoSeleccionado = metodo;
+      const tarjetaFields = document.getElementById('tarjeta-fields');
+      tarjetaFields.style.display = metodo === 'tarjeta' ? 'block' : 'none';
+      log('Método seleccionado: ' + metodo, 'info');
+    }
+
+    /* ─── PASO 1: Confirmar propuesta ─── */
+    function paso1() {
+      const chkT = document.getElementById('chk-terminos');
+      const chkP = document.getElementById('chk-precio');
+      if (!chkT.checked || !chkP.checked) {
+        log('⚠ Debes aceptar ambas condiciones para continuar.', 'warning');
+        return;
+      }
+      const btn = document.getElementById('btn-step1');
+      btn.disabled = true;
+      btn.textContent = 'Iniciando...';
+      log('→ POST /api/pago/iniciar — monto: 180000, método: tarjeta', 'pending');
+
+      fetch('/api/pago/iniciar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ monto: 180000, metodo: 'tarjeta' })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (data.ok) {
+          ordenId = data.ordenId;
+          log('✔ Orden creada: ' + ordenId, 'success');
+          log('✔ Monto: $' + data.monto.toLocaleString('es-CO'), 'success');
+          setBadge('Orden creada', '124,108,252');
+          marcarDone(1);
+          activarStep(2);
+        } else {
+          log('✖ Error al crear la orden.', 'error');
+          btn.disabled = false;
+          btn.textContent = 'Confirmar y continuar →';
+        }
+      })
+      .catch(function() {
+        log('✖ Error de red al conectar con el servidor.', 'error');
+        btn.disabled = false;
+        btn.textContent = 'Confirmar y continuar →';
+      });
+    }
+
+    /* ─── PASO 2: Procesar pago ─── */
+    function paso2() {
+      if (!metodoSeleccionado) {
+        log('⚠ Selecciona un método de pago.', 'warning');
+        return;
+      }
+      const tarjeta = metodoSeleccionado === 'tarjeta' ? document.getElementById('num-tarjeta').value : '4111111111111111';
+      if (metodoSeleccionado === 'tarjeta' && !tarjeta) {
+        log('⚠ Ingresa el número de tarjeta.', 'warning');
+        return;
+      }
+      const btn = document.getElementById('btn-step2');
+      btn.disabled = true;
+      btn.textContent = 'Procesando...';
+      log('→ POST /api/pago/procesar — ordenId: ' + ordenId, 'pending');
+      setBadge('Procesando...', '245,158,11');
+
+      fetch('/api/pago/procesar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ordenId: ordenId, tarjeta: tarjeta })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (data.ok && data.estado === 'aprobado') {
+          log('✔ Pago aprobado. Estado: ' + data.estado, 'success');
+          log('✔ Fondos retenidos en custodia segura 🔒', 'success');
+          setBadge('Pago aprobado', '78,204,163');
+          marcarDone(2);
+          activarStep(3);
+          iniciarProgreso();
+        } else {
+          log('✖ Pago rechazado. La tarjeta fue denegada.', 'error');
+          setBadge('Rechazado', '252,108,143');
+          btn.disabled = false;
+          btn.textContent = 'Reintentar pago →';
+        }
+      })
+      .catch(function() {
+        log('✖ Error de red al procesar el pago.', 'error');
+        btn.disabled = false;
+        btn.textContent = 'Procesar pago →';
+      });
+    }
+
+    /* ─── PASO 3: Progreso del trabajo ─── */
+    function iniciarProgreso() {
+      let pct = 0;
+      const fill = document.getElementById('progreso-fill');
+      const btn = document.getElementById('btn-step3');
+      const labels = ['Diseñando tu logo...', 'Creando variantes de color...', 'Ajustando tipografía...', '¡Casi listo!'];
+      let lIdx = 0;
+      log('✏ El diseñador comenzó a trabajar en el proyecto.', 'info');
+
+      progresoInterval = setInterval(function() {
+        pct += 2;
+        fill.style.width = pct + '%';
+        if (pct % 25 === 0 && lIdx < labels.length) {
+          document.querySelector('.progreso-label').textContent = labels[lIdx++];
+          log('↻ ' + (labels[lIdx - 1] || 'Progresando...'), 'info');
+        }
+        if (pct >= 100) {
+          clearInterval(progresoInterval);
+          btn.disabled = false;
+          btn.textContent = 'Ver entrega →';
+          document.querySelector('.progreso-label').textContent = '¡Trabajo entregado!';
+          log('✔ El diseñador entregó el trabajo.', 'success');
+        }
+      }, 80);
+    }
+
+    function paso3() {
+      marcarDone(3);
+      activarStep(4);
+      log('→ Cliente pasó a revisar el trabajo entregado.', 'info');
+    }
+
+    /* ─── PASO 4: Revisión y liberación ─── */
+    function paso4(aprobado) {
+      if (!aprobado) {
+        log('↺ Cliente solicitó ajustes. El diseñador revisará el trabajo.', 'warning');
+        setBadge('En ajustes', '245,158,11');
+        // Simular ciclo de ajuste regresando al step 3
+        marcarDone(4);
+        const step4 = document.getElementById('step-4');
+        step4.classList.remove('done');
+        step4.classList.add('locked');
+        activarStep(3);
+        const fill = document.getElementById('progreso-fill');
+        fill.style.width = '0%';
+        document.querySelector('.progreso-label').textContent = 'Realizando ajustes...';
+        document.getElementById('btn-step3').disabled = true;
+        document.getElementById('btn-step3').textContent = 'Esperando entrega...';
+        setTimeout(iniciarProgreso, 500);
+        return;
+      }
+
+      const btns = document.querySelectorAll('#step-4 button');
+      btns.forEach(function(b) { b.disabled = true; });
+      log('→ POST /api/pago/liberar — ordenId: ' + ordenId, 'pending');
+      setBadge('Liberando fondos...', '124,108,252');
+
+      fetch('/api/pago/liberar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ordenId: ordenId })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (data.ok) {
+          log('✔ Fondos liberados al diseñador. Estado: ' + data.estado, 'success');
+          log('✔ ' + data.mensaje, 'success');
+          log('✔ Comprobante generado para ambas partes.', 'success');
+          setBadge('Completado ✓', '78,204,163');
+          marcarDone(4);
+          activarStep(5);
+          document.getElementById('resultado-content').innerHTML =
+            '<div class="resultado-icon">🎉</div>' +
+            '<div class="resultado-title">¡Pago completado!</div>' +
+            '<div class="resultado-desc">Los fondos fueron liberados a Laura García. Ambas partes recibieron su comprobante. Orden: <strong>' + data.ordenId + '</strong></div>';
+        }
+      })
+      .catch(function() {
+        log('✖ Error al liberar fondos.', 'error');
+      });
+    }
+
+    /* ─── RESET ─── */
+    function resetSim() {
+      if (progresoInterval) clearInterval(progresoInterval);
+      metodoSeleccionado = null;
+      ordenId = null;
+
+      // Resetear steps
+      document.querySelectorAll('.sim-step').forEach(function(s, i) {
+        s.classList.remove('done', 'active', 'locked');
+        s.classList.add(i === 0 ? 'active' : 'locked');
+      });
+
+      // Resetear checkboxes
+      document.getElementById('chk-terminos').checked = false;
+      document.getElementById('chk-precio').checked = false;
+
+      // Resetear botones
+      const btn1 = document.getElementById('btn-step1');
+      btn1.disabled = false;
+      btn1.textContent = 'Confirmar y continuar →';
+      const btn2 = document.getElementById('btn-step2');
+      btn2.disabled = false;
+      btn2.textContent = 'Procesar pago →';
+      const btn3 = document.getElementById('btn-step3');
+      btn3.disabled = true;
+      btn3.textContent = 'Esperando entrega...';
+
+      // Resetear otros elementos
+      document.querySelectorAll('.metodo-card').forEach(function(c) { c.classList.remove('selected'); });
+      document.getElementById('tarjeta-fields').style.display = 'none';
+      document.getElementById('num-tarjeta').value = '';
+      document.getElementById('progreso-fill').style.width = '0%';
+      document.querySelector('.progreso-label').textContent = 'Diseñando tu logo...';
+      document.getElementById('resultado-content').innerHTML = '';
+      setBadge('Esperando', '');
+
+      // Limpiar log
+      const body = document.getElementById('log-body');
+      body.innerHTML = '<div class="log-entry log-info">⚡ Sistema reiniciado. Esperando acción del usuario...</div>';
+
+      log('↺ Simulador reiniciado correctamente.', 'info');
+    }
+  </script>
+</body>
+</html>
